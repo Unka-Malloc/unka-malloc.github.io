@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unka-Malloc — Systems, Languages &amp; Developer Tools</title>
+  <meta name="description" content="Personal index of standalone open-source developer tools, multi-agent runtimes, and language systems by Unka Y.Y.">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      } catch (_) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-frame">
+    <header class="masthead">
+      <div class="brand-group">
+        <a class="brand" href="./" aria-label="Unka-Malloc home">
+          <svg class="brand-mark" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M4 10.25V4H10.25M20 13.75V20H13.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" />
+            <rect x="7.5" y="12.75" width="3.75" height="3.75" fill="currentColor" />
+            <rect x="7.5" y="7.5" width="3.75" height="3.75" fill="currentColor" />
+            <rect class="brand-mark-datum" x="12.75" y="7.5" width="3.75" height="3.75" />
+          </svg>
+          <span class="brand-name">Unka-Malloc</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true">·</span>
+        <span class="brand-subline">Unka Y.Y. · Edinburgh</span>
+      </div>
+
+      <div class="masthead-actions">
+        <a class="utility-link" href="https://github.com/Unka-Malloc" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <svg class="icon-arrow" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
+            <path d="M3 9L9 3M4.25 3H9V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+          </svg>
+        </a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark theme" aria-pressed="false" title="Toggle color theme">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.75V3.25M8 12.75V14.25M1.75 8H3.25M12.75 8H14.25M3.58 3.58L4.64 4.64M11.36 11.36L12.42 12.42M12.42 3.58L11.36 4.64M4.64 11.36L3.58 12.42" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+            <path d="M13.25 9.85A5.5 5.5 0 0 1 6.15 2.75a5.5 5.5 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+          </svg>
+          <span class="theme-toggle-label" id="theme-toggle-label">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="thesis" aria-labelledby="thesis-heading">
+        <h1 id="thesis-heading">Systems, languages, and deterministic developer tools.</h1>
+        <p>
+          Most of my work lives inside dedicated product and research organizations — building symbolic languages and compilers, cryptographic protocols, local-first native clients, multi-agent runtimes, and the web surfaces around them.
+        </p>
+        <p>
+          This page is a quiet personal corner on the web. What lives under <code>Unka-Malloc</code> is a set of standalone open-source tools built around explicit boundaries, mechanical verification, and predictable behavior.
+        </p>
+      </section>
+
+      <section class="section-block" aria-labelledby="work-heading">
+        <div class="section-header">
+          <h2 id="work-heading">Selected Public Work</h2>
+          <span class="section-caption">Open-source index</span>
+        </div>
+
+        <ul class="work-ledger">
+          <li class="work-row">
+            <div class="work-meta">
+              <a class="work-link" href="https://github.com/SymPolicy" rel="noopener noreferrer">
+                <span class="work-title">SymPolicy</span>
+                <svg class="icon-arrow" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
+                  <path d="M3 9L9 3M4.25 3H9V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+                </svg>
+              </a>
+              <span class="work-stack">C++ · Rust</span>
+            </div>
+            <p class="work-summary">
+              Symbolic data-flow language (<code>Styio</code>), local-first package manager (<code>Pafio</code>), and native GPUI desktop workbench (<code>Vityo</code>) structured around explicit resource topology.
+            </p>
+          </li>
+
+          <li class="work-row">
+            <div class="work-meta">
+              <a class="work-link" href="https://github.com/Unka-Malloc/Fairliny" rel="noopener noreferrer">
+                <span class="work-title">Fairliny</span>
+                <svg class="icon-arrow" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
+                  <path d="M3 9L9 3M4.25 3H9V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+                </svg>
+              </a>
+              <span class="work-stack">Rust</span>
+            </div>
+            <p class="work-summary">
+              Unified local model gateway composing provider routing, scoped credential leases, and token usage metering behind a forwarding-only core.
+            </p>
+          </li>
+
+          <li class="work-row">
+            <div class="work-meta">
+              <a class="work-link" href="https://github.com/Unka-Malloc/Acativa" rel="noopener noreferrer">
+                <span class="work-title">Acativa</span>
+                <svg class="icon-arrow" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
+                  <path d="M3 9L9 3M4.25 3H9V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+                </svg>
+              </a>
+              <span class="work-stack">Rust</span>
+            </div>
+            <p class="work-summary">
+              Multi-agent collaboration compiler and runtime lowering centralized and decentralized workflow topologies into immutable plans and durable state machines.
+            </p>
+          </li>
+
+          <li class="work-row">
+            <div class="work-meta">
+              <a class="work-link" href="https://github.com/Unka-Malloc/Adapters-for-All-Agents" rel="noopener noreferrer">
+                <span class="work-title">Adapters for All Agents</span>
+                <svg class="icon-arrow" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
+                  <path d="M3 9L9 3M4.25 3H9V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+                </svg>
+              </a>
+              <span class="work-stack">Rust</span>
+            </div>
+            <p class="work-summary">
+              Host-neutral adaptation crate across coding-agent CLIs and protocols, embeddable in-process or spawned as a stdio JSON-RPC sidecar.
+            </p>
+          </li>
+
+          <li class="work-row">
+            <div class="work-meta">
+              <a class="work-link" href="https://github.com/Unka-Malloc/Agent-Hook-Engine" rel="noopener noreferrer">
+                <span class="work-title">Agent Hook Engine</span>
+                <svg class="icon-arrow" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
+                  <path d="M3 9L9 3M4.25 3H9V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+                </svg>
+              </a>
+              <span class="work-stack">Rust</span>
+            </div>
+            <p class="work-summary">
+              Portable lifecycle hook DSL and runtime compiling one policy definition onto native coding-agent hook surfaces with explicit capability matrices.
+            </p>
+          </li>
+
+          <li class="work-row">
+            <div class="work-meta">
+              <a class="work-link" href="https://github.com/Unka-Malloc/Clean-Your-Attribution" rel="noopener noreferrer">
+                <span class="work-title">Clean Your Attribution</span>
+                <svg class="icon-arrow" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
+                  <path d="M3 9L9 3M4.25 3H9V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+                </svg>
+              </a>
+              <span class="work-stack">Rust</span>
+            </div>
+            <p class="work-summary">
+              Commit and pull-request attribution hygiene across local agent switches, Git hooks, and repository rulesets backed by a verified identity catalogue.
+            </p>
+          </li>
+
+          <li class="work-row">
+            <div class="work-meta">
+              <a class="work-link" href="https://github.com/Unka-Malloc/better-plan" rel="noopener noreferrer">
+                <span class="work-title">Better Plan</span>
+                <svg class="icon-arrow" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
+                  <path d="M3 9L9 3M4.25 3H9V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+                </svg>
+              </a>
+              <span class="work-stack">Python</span>
+            </div>
+            <p class="work-summary">
+              Multi-session planning and independent verification workflow keeping long-running agent execution aligned with explicit requirements.
+            </p>
+          </li>
+
+          <li class="work-row">
+            <div class="work-meta">
+              <a class="work-link" href="https://github.com/Unka-Malloc/cezanne-su" rel="noopener noreferrer">
+                <span class="work-title">cezanne-su</span>
+                <svg class="icon-arrow" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
+                  <path d="M3 9L9 3M4.25 3H9V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+                </svg>
+              </a>
+              <span class="work-stack">Shell · C</span>
+            </div>
+            <p class="work-summary">
+              Reproducible <code>aarch64</code> Linux <code>4.14.186</code> KernelSU build and release kit verified on physical Redmi K30 Ultra hardware.
+            </p>
+          </li>
+        </ul>
+
+        <div class="ledger-footer">
+          <a class="accent-link" href="https://github.com/Unka-Malloc?tab=repositories" rel="noopener noreferrer">
+            <span>All public repositories on GitHub</span>
+            <svg class="icon-arrow" viewBox="0 0 12 12" width="11" height="11" fill="none" aria-hidden="true">
+              <path d="M3 9L9 3M4.25 3H9V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="principles-heading">
+        <div class="section-header">
+          <h2 id="principles-heading">Principles</h2>
+        </div>
+
+        <dl class="principles-ledger">
+          <div class="principle-item">
+            <dt>Mechanical over aspirational</dt>
+            <dd>A boundary that relies on remembering a rule is a suggestion. Real guarantees fail closed at the point where the action happens.</dd>
+          </div>
+          <div class="principle-item">
+            <dt>Explicit scope</dt>
+            <dd>No hidden defaults, no silent fallbacks, and no intrusive machinery inside repositories that should stand on their own.</dd>
+          </div>
+          <div class="principle-item">
+            <dt>One fact, one authority</dt>
+            <dd>Schemas, policies, and documentation resolve to a single canonical source rather than drifting copies across tools.</dd>
+          </div>
+          <div class="principle-item">
+            <dt>Restraint as taste</dt>
+            <dd>Show the working artifact instead of decorating the frame. Remove everything whose absence loses no meaning.</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <span>Unka-Malloc</span>
+      <span class="colophon-sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Unka-Malloc" rel="noopener noreferrer">GitHub</a>
+      <span class="colophon-sep" aria-hidden="true">·</span>
+      <span>Static HTML &amp; CSS. No analytics.</span>
+    </footer>
+  </div>
+</body>
+</html>
