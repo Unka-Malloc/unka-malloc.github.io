@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T05:12:46.828790+00:00",
+  "title": "Design System: Landscape Print",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f6f4ec",
+        "tonalRamp": [
+          "oklch(15% 0.0027 95.16)",
+          "oklch(26% 0.0070 95.16)",
+          "oklch(38% 0.0070 95.16)",
+          "oklch(49% 0.0070 95.16)",
+          "oklch(61% 0.0070 95.16)",
+          "oklch(72% 0.0070 95.16)",
+          "oklch(84% 0.0070 95.16)",
+          "oklch(95% 0.0027 95.16)"
+        ]
+      },
+      "paper-subtle": {
+        "role": "neutral",
+        "displayName": "Paper Subtle",
+        "canonical": "#edece3",
+        "tonalRamp": [
+          "oklch(15% 0.0030 101.49)",
+          "oklch(26% 0.0078 101.49)",
+          "oklch(38% 0.0078 101.49)",
+          "oklch(49% 0.0078 101.49)",
+          "oklch(61% 0.0078 101.49)",
+          "oklch(72% 0.0078 101.49)",
+          "oklch(84% 0.0078 101.49)",
+          "oklch(95% 0.0030 101.49)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#191c1c",
+        "tonalRamp": [
+          "oklch(15% 0.0011 196.83)",
+          "oklch(26% 0.0030 196.83)",
+          "oklch(38% 0.0030 196.83)",
+          "oklch(49% 0.0030 196.83)",
+          "oklch(61% 0.0030 196.83)",
+          "oklch(72% 0.0030 196.83)",
+          "oklch(84% 0.0030 196.83)",
+          "oklch(95% 0.0011 196.83)"
+        ]
+      },
+      "body-ink": {
+        "role": "neutral",
+        "displayName": "Body Ink",
+        "canonical": "#2d3231",
+        "tonalRamp": [
+          "oklch(15% 0.0018 182.55)",
+          "oklch(26% 0.0047 182.55)",
+          "oklch(38% 0.0047 182.55)",
+          "oklch(49% 0.0047 182.55)",
+          "oklch(61% 0.0047 182.55)",
+          "oklch(72% 0.0047 182.55)",
+          "oklch(84% 0.0047 182.55)",
+          "oklch(95% 0.0018 182.55)"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4f5351",
+        "tonalRamp": [
+          "oklch(15% 0.0015 164.78)",
+          "oklch(26% 0.0039 164.78)",
+          "oklch(38% 0.0039 164.78)",
+          "oklch(49% 0.0039 164.78)",
+          "oklch(61% 0.0039 164.78)",
+          "oklch(72% 0.0039 164.78)",
+          "oklch(84% 0.0039 164.78)",
+          "oklch(95% 0.0015 164.78)"
+        ]
+      },
+      "meta-ink": {
+        "role": "neutral",
+        "displayName": "Meta Ink",
+        "canonical": "#595c59",
+        "tonalRamp": [
+          "oklch(15% 0.0015 145.48)",
+          "oklch(26% 0.0039 145.48)",
+          "oklch(38% 0.0039 145.48)",
+          "oklch(49% 0.0039 145.48)",
+          "oklch(61% 0.0039 145.48)",
+          "oklch(72% 0.0039 145.48)",
+          "oklch(84% 0.0039 145.48)",
+          "oklch(95% 0.0015 145.48)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "canonical": "#ab3320",
+        "tonalRamp": [
+          "oklch(15% 0.0399 31.75)",
+          "oklch(26% 0.1036 31.75)",
+          "oklch(38% 0.1036 31.75)",
+          "oklch(49% 0.1036 31.75)",
+          "oklch(61% 0.1036 31.75)",
+          "oklch(72% 0.1036 31.75)",
+          "oklch(84% 0.1036 31.75)",
+          "oklch(95% 0.0399 31.75)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Accent Hover",
+        "canonical": "#812816",
+        "tonalRamp": [
+          "oklch(15% 0.0315 33.29)",
+          "oklch(26% 0.0820 33.29)",
+          "oklch(38% 0.0820 33.29)",
+          "oklch(49% 0.0820 33.29)",
+          "oklch(61% 0.0820 33.29)",
+          "oklch(72% 0.0820 33.29)",
+          "oklch(84% 0.0820 33.29)",
+          "oklch(95% 0.0315 33.29)"
+        ]
+      },
+      "vermilion": {
+        "role": "primary",
+        "displayName": "Vermilion",
+        "canonical": "#e44930",
+        "tonalRamp": [
+          "oklch(15% 0.0489 31.83)",
+          "oklch(26% 0.1272 31.83)",
+          "oklch(38% 0.1272 31.83)",
+          "oklch(49% 0.1272 31.83)",
+          "oklch(61% 0.1272 31.83)",
+          "oklch(72% 0.1272 31.83)",
+          "oklch(84% 0.1272 31.83)",
+          "oklch(95% 0.0489 31.83)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#24282338",
+        "tonalRamp": [
+          "oklch(15% 0.0027 139.43)",
+          "oklch(26% 0.0070 139.43)",
+          "oklch(38% 0.0070 139.43)",
+          "oklch(49% 0.0070 139.43)",
+          "oklch(61% 0.0070 139.43)",
+          "oklch(72% 0.0070 139.43)",
+          "oklch(84% 0.0070 139.43)",
+          "oklch(95% 0.0027 139.43)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base reading text."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Masthead links."
+      },
+      "sheet-heading": {
+        "displayName": "Sheet Heading",
+        "purpose": "Observed serif reading-sheet headings."
+      },
+      "intro": {
+        "displayName": "Intro",
+        "purpose": "Short centered introductory line."
+      },
+      "footer": {
+        "displayName": "Footer",
+        "purpose": "Compact landscape footer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "night-sun-glow",
+        "value": "0 0 75px #ffe5aa45",
+        "purpose": "Night sun only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Interface transforms and sheet entry."
+      },
+      {
+        "name": "sheet-entry",
+        "value": ".6s",
+        "purpose": "Reading-sheet entry when reduced motion is not requested."
+      },
+      {
+        "name": "day-and-night",
+        "value": "2s",
+        "purpose": "Reversible sunset and moonrise while the landscape is playing and motion is allowed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "680px"
+      },
+      {
+        "name": "location-icon",
+        "value": "415px"
+      },
+      {
+        "name": "narrow-navigation",
+        "value": "380px"
+      },
+      {
+        "name": "icon-gust",
+        "value": "365px"
+      },
+      {
+        "name": "short-landscape",
+        "value": "(max-height: 520px) and (orientation: landscape)"
+      },
+      {
+        "name": "portrait",
+        "value": "(max-aspect-ratio: 1/1)"
+      }
+    ],
+    "themes": {
+      "dark": {
+        "paper": "#161f29",
+        "paper-subtle": "#202d39",
+        "ink": "#fff9e8",
+        "body-ink": "#f4f0e3",
+        "muted-ink": "#c0cbc9",
+        "meta-ink": "#a6b2b1",
+        "accent": "#ff876e",
+        "accent-hover": "#ffa98d",
+        "vermilion": "#fa7053",
+        "rule": "#f7f4df40"
+      }
+    },
+    "rampNote": "The preview ramps are generated from the colors in site.css."
+  },
+  "components": [
+    {
+      "name": "Icon control",
+      "kind": "button",
+      "refersTo": "icon-control",
+      "description": "Transparent square control for theme, view or playback.",
+      "html": "<button class=\"ds-control\" aria-label=\"Change theme\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><circle cx=\"12\" cy=\"12\" r=\"8.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\"/><path fill=\"currentColor\" d=\"M12 3.3a8.7 8.7 0 0 1 0 17.4z\"/></svg></button>",
+      "css": ".ds-control{font-family:\"Helvetica Neue\",Helvetica,Arial,sans-serif;color:var(--fg,#191c1c);width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;padding:0;cursor:pointer}.ds-control:hover{color:var(--fg,#191c1c)}.ds-control:focus-visible{outline:2px solid var(--accent,#ab3320);outline-offset:4px}.ds-control:active{opacity:1}"
+    },
+    {
+      "name": "Text link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Accent link with a drawn directional arrow.",
+      "html": "<a class=\"ds-link\" href=\"#home\">Return home <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\"><path d=\"M3 13 13 3M4 3h9v9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-link{font-family:\"Helvetica Neue\",Helvetica,Arial,sans-serif;color:var(--fg,#191c1c);color:var(--accent,#ab3320);display:inline-flex;align-items:center;gap:.6em;min-height:44px;font-weight:500;text-decoration:none}.ds-link:hover{color:var(--accent-hover,#812816)}.ds-link:hover svg{transform:translate(2px,-2px)}.ds-link:focus-visible{outline:2px solid var(--accent,#ab3320);outline-offset:4px}.ds-link:active{opacity:1}"
+    },
+    {
+      "name": "Work row",
+      "kind": "custom",
+      "refersTo": "work-row",
+      "description": "Ruled software link with secondary metadata.",
+      "html": "<a class=\"ds-row\" href=\"#work\"><strong>Selected work</strong><span>Developer tools</span><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\"><path d=\"M3 13 13 3M4 3h9v9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-row{font-family:\"Helvetica Neue\",Helvetica,Arial,sans-serif;color:var(--fg,#191c1c);display:flex;align-items:center;gap:20px;min-height:44px;padding:12px 0;border-block:1px solid var(--rule,#24282338);text-decoration:none}.ds-row strong{font-size:1.18rem;font-weight:500}.ds-row span{margin-left:auto;font-size:.94rem;color:var(--fg-muted,#4f5351)}.ds-row:hover{color:var(--accent-hover,#812816)}.ds-row:focus-visible{outline:2px solid var(--accent,#ab3320);outline-offset:4px}.ds-row:active{opacity:1}"
+    },
+    {
+      "name": "Navigation link",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Compact text navigation with an ink-red underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Preview\"><a href=\"#work\" aria-current=\"page\">Work</a><a href=\"#about\">About</a></nav>",
+      "css": ".ds-nav{font-family:\"Helvetica Neue\",Helvetica,Arial,sans-serif;color:var(--fg,#191c1c);display:flex;gap:clamp(20px,2.25vw,40px);font-size:.9375rem;font-weight:500}.ds-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.ds-nav a:after{content:\"\";position:absolute;left:0;right:0;bottom:5px;height:1.5px;background:var(--red,#e44930);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover:after,.ds-nav a[aria-current]:after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:2px solid var(--accent,#ab3320);outline-offset:4px}.ds-nav a:active{opacity:1}"
+    },
+    {
+      "name": "Sun",
+      "kind": "custom",
+      "refersTo": "sun",
+      "description": "Circular warm sun from the signature landscape.",
+      "html": "<div class=\"ds-sun\" role=\"img\" aria-label=\"Vermilion sun\"></div>",
+      "css": ".ds-sun{width:min(11.8vw,19vh);aspect-ratio:1;border-radius:50%;background:linear-gradient(165deg,#df3e24,#f06442 70%,#f58059)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Generative Landscape Print",
+    "overview": "The browser draws charcoal ridges and a vermilion sun on warm paper. Moving ink, layered mist and birds bring the scene to life. A compact row of navigation links opens the profile and projects.",
+    "keyCharacteristics": [
+      "Warm paper and dark ink with a restrained red accent.",
+      "Viewport-drawn mountains, grain, birds and responsive particles.",
+      "Minimal text, open sky and compact controls."
+    ],
+    "rules": [
+      {
+        "name": "Ink and sun",
+        "body": "Use ink for reading and structure, accent red for links and focus, and vermilion for the landscape mark and sun family.",
+        "section": "colors"
+      },
+      {
+        "name": "Open sky",
+        "body": "Guide the swallows below the lettering to keep the name legible.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do retain 44px icon controls and visible 2px focus outlines.",
+      "Do keep the landscape responsive to viewport proportions and respect reduced motion.",
+      "Do use the shared paper, ink and accent tokens on reading sheets."
+    ],
+    "donts": [
+      "Don't add filled panels or card shadows to the open landscape interface.",
+      "Don't replace the drawn lettering with an interface font.",
+      "Don't make motion necessary to read text or follow links."
+    ]
+  }
+}

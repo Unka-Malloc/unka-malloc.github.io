@@ -1,19 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -10 56 56">
   <style>
-    .bg { fill: #F6F6F3; }
-    .frame { stroke: #121316; }
-    .block { fill: #121316; }
-    .datum { fill: #AF381E; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #0B0C0E; }
-      .frame { stroke: #ECEEEF; }
-      .block { fill: #ECEEEF; }
-      .datum { fill: #E6785E; }
-    }
+    path { fill: #191c1c }
+    @media (prefers-color-scheme: dark) { path { fill: #fff9e8 } }
   </style>
-  <rect class="bg" width="24" height="24" rx="3" />
-  <path class="frame" d="M4.5 10.5V4.5H10.5M19.5 13.5V19.5H13.5" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" />
-  <rect class="block" x="7.5" y="12.5" width="4" height="4" />
-  <rect class="block" x="7.5" y="7.5" width="4" height="3.5" />
-  <rect class="datum" x="13" y="7.5" width="3.5" height="3.5" />
+  <path d="M0 31 15 6h6L7 31zm11 0L27 4h6L18 31zm11 0L34 11l13 20H22zm10-5h6l-3-5z" fill-rule="evenodd"/>
+  <circle cx="44" cy="8" r="4.7" fill="#e44930"/>
 </svg>

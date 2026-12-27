@@ -26,6 +26,7 @@ check_layout() {
     "404.html"
     "site.css"
     "site.js"
+    "landscape.js"
     "favicon.svg"
     "scripts/verify.sh"
   )
@@ -250,6 +251,19 @@ for page in ("index.html", "404.html"):
         if p.theme_button.get("aria-pressed") not in ("true", "false"):
             errors.append(f"{page}: #theme-toggle must initialize aria-pressed to 'true' or 'false'")
 
+    for required in ("landscape", "birds", "wind", "motion", "view", "gust", "clock"):
+        if required not in p.ids:
+            errors.append(f"{page}: missing #{required}")
+    if not any(ref.split("?", 1)[0] == "./landscape.js" for ref in p.local_refs):
+        errors.append(f"{page}: missing landscape script")
+    if page == "index.html":
+        for required in ("name", "letter-ink"):
+            if required not in p.ids:
+                errors.append(f"{page}: missing lettering element #{required}")
+        for target in ("home", "work", "about"):
+            if target not in p.ids or f'href="#{target}"' not in raw:
+                errors.append(f"{page}: missing #{target} or its navigation link")
+
     if p.external_asset_refs:
         errors.append(f"{page}: external network assets forbidden: {p.external_asset_refs}")
 
@@ -269,12 +283,12 @@ for page in ("index.html", "404.html"):
             errors.append(f"{page}: external link {href!r} points outside https://github.com/")
 
 # Check CSS & JS for external URLs or hardcoded .github.io hostnames
-for asset in ("index.html", "404.html", "site.css", "site.js"):
+for asset in ("index.html", "404.html", "site.css", "site.js", "landscape.js"):
     with open(os.path.join(root, asset), "r", encoding="utf-8") as fh:
         content = fh.read()
     if re.search(r"github\.io", content, flags=re.IGNORECASE):
         errors.append(f"{asset}: contains hardcoded github.io hostname")
-    if asset in ("site.css", "site.js") and re.search(r"https?://", content, flags=re.IGNORECASE):
+    if asset in ("site.css", "site.js", "landscape.js") and re.search(r"https?://", content, flags=re.IGNORECASE):
         errors.append(f"{asset}: contains external URL reference")
 
 if errors:
@@ -425,10 +439,11 @@ with QuietServer(("127.0.0.1", 0), QuietHandler) as httpd:
     try:
         checks = [
             ("/", "text/html", "Unka-Malloc"),
-            ("/index.html", "text/html", "Selected Public Work"),
+            ("/index.html", "text/html", "Selected work"),
             ("/404.html", "text/html", "404"),
             ("/site.css", "text/css", "--bg"),
             ("/site.js", "javascript", "theme-toggle"),
+            ("/landscape.js", "javascript", "prefers-reduced-motion"),
             ("/favicon.svg", "image/svg+xml", "<svg"),
         ]
         for route, expected_ct, marker in checks:

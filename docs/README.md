@@ -8,13 +8,26 @@ The site ships directly from the repository root on `main` without a bundler, st
 
 | Path | Responsibility |
 | --- | --- |
-| `index.html` | Primary single-page editorial index (`lang="en"`): masthead, thesis, curated public repository ledger, principles, and colophon. |
-| `404.html` | Matching not-found fallback page sharing the same stylesheet, theme toggle, and relative asset paths. |
-| `site.css` | Light (`#F6F6F3`) and dark (`#0B0C0E`) surface tokens, native editorial typography, hairline ledger layout, responsive rules, and reduced-motion handling. |
-| `site.js` | Accessible Light/Dark surface toggle (`aria-label`, `aria-pressed`) synchronized with the inline `<head>` pre-paint theme initializer. |
-| `favicon.svg` | Architectural SVG mark adapting automatically to `prefers-color-scheme`. |
-| `.nojekyll` | Disables Jekyll processing on GitHub Pages so static files serve verbatim from `/`. |
-| `scripts/verify.sh` | Single verification entry point covering structure, semantics, accessibility, contrast, domain portability, hygiene, and live HTTP delivery. |
+| `index.html` | Interactive cover, an inline SVG wordmark and fragment links to the public project list and profile. |
+| `404.html` | The same scene and navigation with a return link. |
+| `site.css` | Layout, daylight and moonlight styles, fragment navigation, focus, reduced motion and small screen rules. |
+| `site.js` | Theme preference, menu, local Edinburgh time, keyboard navigation and landscape-only view. |
+| `landscape.js` | Seeded Canvas 2D layers, moving mist, flock, interactive ink particles and animation lifecycle. |
+| `favicon.svg` | Mountain mark with a sun and a browser theme adjustment. |
+| `.nojekyll` | Disables Jekyll processing on GitHub Pages. |
+| `scripts/verify.sh` | Repository checks and an HTTP smoke test. |
+
+### Scene and navigation
+
+The site first opens in daylight. A stored theme is applied before the first paint. Each ridge is painted at the viewport size and reused as the pointer moves. The nearest wooded ridge supplies the starting points for ink grains. They converge on samples of a swallow silhouette before the wings start beating. Flights are staggered and capped so repeated gestures keep the scene legible. A change in viewport size or pixel density rebuilds the layers. Animation stops on document hide and while a content section is open.
+
+Each ridge caches two exposures from the same terrain samples. The two-second transition blends these layers, moving the sun and moon behind the ridge while warming the mist and fading the stars. A second press reverses the timeline. A pause, a reduced motion setting or an open reading section applies the selected palette immediately.
+
+The silhouette uses the same projected disc and ridge profiles as the scene. Canvas compositing darkens only the portion of a swallow that overlaps the visible disc and preserves its transparency.
+
+The home page samples the inline SVG paths to give each grain of ink a starting point on a letter and a destination on a ridge. The same progress value controls the edges of the letters and the position of their particles. New input reverses the current motion, including partway through the transition. Pausing or requesting reduced motion keeps the original lettering visible.
+
+Native `details` navigation and the CSS `:target` selector let readers reach `#work` and `#about` without running scripts. The browser Back button follows the same navigation history. Navigation starts expanded and keeps its state while switching sections or themes. Escape closes the active section or landscape-only view first. On the cover it collapses the menu.
 
 ### Public-Only Content Rule
 
@@ -22,7 +35,7 @@ Every external project or organization linked on the site must correspond to a c
 
 ### Domain-Agnostic Asset Contract
 
-All local links and asset references inside `index.html`, `404.html`, `site.css`, and `site.js` use relative paths (`./site.css`, `./site.js`, `./favicon.svg`, `./`) and omit hardcoded hostnames. As a User Pages site, the base path remains `/` both before and after binding a custom domain, so cutting over to a custom domain requires zero HTML, CSS, or JavaScript edits.
+All local links and asset references inside `index.html`, `404.html`, `site.css`, `site.js`, and `landscape.js` use relative paths (`./site.css`, `./site.js`, `./favicon.svg`, `./`) and omit hardcoded hostnames. As a User Pages site, the base path remains `/` both before and after binding a custom domain, so cutting over to a custom domain requires zero HTML, CSS, or JavaScript edits.
 
 ## 2. Verification Contract
 
@@ -35,11 +48,11 @@ Run `./scripts/verify.sh` from `<repo-root>` after any edit:
 The script executes independent checks without third-party dependencies, continues across check groups so all failures surface in one pass, and exits non-zero if any check fails:
 
 1. **Repository layout & ignore discipline**: Confirms mandatory root files exist, `.gitignore` covers build outputs, temporary plans/reports, and secret files, and no temporary plan/report directories or `.env` files are tracked.
-2. **HTML5, landmarks & accessibility semantics**: Parses `index.html` and `404.html` to verify `<html lang="en">`, `<header>`, `<main id="main">`, `<footer>`, skip link, single `<h1>`, heading order, `aria-labelledby` targets, decorative SVG `aria-hidden="true"`, external link `rel="noopener noreferrer"`, and toggle button `aria-label` + `aria-pressed`.
+2. **HTML5, landmarks & accessibility semantics**: Parses `index.html` and `404.html` to verify `<html lang="en">`, `<header>`, `<main id="main">`, `<footer>`, skip link, single `<h1>`, heading order, `aria-labelledby` targets, decorative SVG `aria-hidden="true"`, external link `rel="noopener noreferrer"`, the theme control, scene elements and section links.
 3. **Asset resolution & zero external requests**: Verifies every local `./...` reference exists on disk, confirms zero external asset/font/script URLs in HTML/CSS/JS, and confirms zero hardcoded `.github.io` hostnames in site source files.
 4. **WCAG AA contrast gate**: Computes relative luminance and contrast ratios across light and dark CSS color tokens, requiring `>= 4.5:1` against surface grounds.
 5. **Generic path, email & secret hygiene**: Scans repository files for local home-directory paths, email/mailto patterns, and credential token shapes.
-6. **Ephemeral HTTP smoke test**: Starts `python3 -m http.server` on an ephemeral `127.0.0.1` port, verifies HTTP `200` and content types for `/`, `/404.html`, `/site.css`, `/site.js`, and `/favicon.svg`, and tears down the server cleanly on exit.
+6. **Ephemeral HTTP smoke test**: Starts `python3 -m http.server` on an ephemeral `127.0.0.1` port, verifies HTTP `200` and content types for `/`, `/404.html`, `/site.css`, `/site.js`, `/landscape.js`, and `/favicon.svg`, and tears down the server cleanly on exit.
 
 ## 3. Custom-Domain Cutover Guide (`CNAME` + DNS)
 
