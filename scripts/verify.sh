@@ -106,7 +106,7 @@ work_links = {
     "Messaging": "https://lico.land/",
     "Lico": "https://lico.chat/",
     "Cordinary": "https://cordinary.org/",
-    "BadTower": "https://github.com/Sublica/BadTower.js",
+    "BadTower": "https://badtower.com/",
     "Infrastructure": "https://sublica.org/",
     "Meshrix": "https://meshrix.io/",
     "Orditela": "https://github.com/Sublica/Orditela",
