@@ -39,7 +39,7 @@ spacing:
   edge: "clamp(24px, 4.5vw, 100px)"
   top: "clamp(18px, 4vh, 56px)"
   navigation-gap: "clamp(20px, 2.25vw, 40px)"
-  row: "12px"
+  row: "10px"
 components:
   icon-control:
     textColor: "{colors.ink}"
@@ -51,7 +51,7 @@ components:
     textColor: "{colors.accent-hover}"
   work-row:
     textColor: "{colors.ink}"
-    padding: "12px 0"
+    padding: "10px 0"
   navigation:
     textColor: "{colors.ink}"
     typography: "{typography.navigation}"
@@ -79,7 +79,7 @@ The name is hand-lettered in inline SVG. A short line in Helvetica Neue sits ben
 
 ## Layout
 
-The header and footer share the same horizontal margins. The intro sits 34% down the viewport and moves to 32% in portrait. Work and About are limited to 760px and 600px respectively. Work groups have accent-colored serif headings to the left of the project list. At widths up to 680px, each heading moves above its group and descriptions sit below project titles.
+The header and footer share the same horizontal margins. The intro sits 34% down the viewport and moves to 32% in portrait. Work uses two columns up to a combined width of 1070px. The title, EvenFold and the repository index sit alongside three project groups. At widths up to 950px the groups follow the title in a single column. At 680px and below each description sits under its project title. About is limited to 600px.
 
 ## Depth and motion
 
@@ -93,5 +93,5 @@ Seven ridge layers, three banks of mist and pointer parallax create depth. Work 
 
 - The navigation starts expanded. Its close mark collapses the links into a single Menu control. A vermilion underline marks the active section.
 - The theme, playback and view buttons have 44px targets. Focused controls have a 2px outline with a 4px offset.
-- Each project row is a single link with a title, a short description and an arrow.
+- Each project row is a single link with a title, a short description and an arrow. Each group heading and its arrow form one link to the related organization. The organization name is available on hover and to screen readers.
 - As the pointer crosses the forest, ink lifts from one ridge and gathers into fork-tailed swallows. Tapping the scene or pressing the wind button calls a larger flock. Pausing stops animation and disables the gust. Reduced motion starts paused and skips transitions.

@@ -31,7 +31,7 @@ Native `details` navigation and the CSS `:target` selector let readers reach `#w
 
 ### Public-Only Content Rule
 
-Every external project or organization linked on the site must correspond to a confirmed public resource under `https://github.com/Unka-Malloc` or a publicly visible organization membership on that profile. No private repositories, unpublished directories, personal contact addresses, or hardcoded repository counts are stored in markup or documentation.
+Selected work links to public project and organization websites. When a site is unavailable, the entry links directly to its public GitHub repository or organization. These destinations are set in the HTML and checked by name in `scripts/verify.sh`. The browser makes no availability checks. No private repositories, unpublished directories, personal contact addresses, or hardcoded repository counts are stored in markup or documentation.
 
 ### Domain-Agnostic Asset Contract
 
@@ -48,7 +48,7 @@ Run `./scripts/verify.sh` from `<repo-root>` after any edit:
 The script executes independent checks without third-party dependencies, continues across check groups so all failures surface in one pass, and exits non-zero if any check fails:
 
 1. **Repository layout & ignore discipline**: Confirms mandatory root files exist, `.gitignore` covers build outputs, temporary plans/reports, and secret files, and no temporary plan/report directories or `.env` files are tracked.
-2. **HTML5, landmarks & accessibility semantics**: Parses `index.html` and `404.html` to verify `<html lang="en">`, `<header>`, `<main id="main">`, `<footer>`, skip link, single `<h1>`, heading order, `aria-labelledby` targets, decorative SVG `aria-hidden="true"`, external link `rel="noopener noreferrer"`, the theme control, scene elements and section links.
+2. **HTML5, landmarks & accessibility semantics**: Parses `index.html` and `404.html` to verify `<html lang="en">`, `<header>`, `<main id="main">`, `<footer>`, skip link, single `<h1>`, heading order, `aria-labelledby` targets, decorative SVG `aria-hidden="true"`, external link destinations and `rel="noopener noreferrer"`, the theme control, scene elements and section links.
 3. **Asset resolution & zero external requests**: Verifies every local `./...` reference exists on disk, confirms zero external asset/font/script URLs in HTML/CSS/JS, and confirms zero hardcoded `.github.io` hostnames in site source files.
 4. **WCAG AA contrast gate**: Computes relative luminance and contrast ratios across light and dark CSS color tokens, requiring `>= 4.5:1` against surface grounds.
 5. **Generic path, email & secret hygiene**: Scans repository files for local home-directory paths, email/mailto patterns, and credential token shapes.

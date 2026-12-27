@@ -98,6 +98,23 @@ except Exception as exc:
     errors.append(f"favicon.svg XML parse error: {exc}")
 
 
+work_links = {
+    "Language & tools": "https://github.com/SymPolicy",
+    "Styio": "https://github.com/SymPolicy/Styio",
+    "Vityo": "https://github.com/SymPolicy/Vityo",
+    "Pafio": "https://github.com/SymPolicy/Pafio",
+    "Messaging": "https://lico.land/",
+    "Lico": "https://lico.chat/",
+    "Cordinary": "https://cordinary.org/",
+    "BadTower": "https://github.com/Sublica/BadTower.js",
+    "Infrastructure": "https://sublica.org/",
+    "Meshrix": "https://meshrix.io/",
+    "Orditela": "https://github.com/Sublica/Orditela",
+    "Pactium": "https://github.com/Sublica/Pactium",
+    "EvenFold": "https://evenfold.day/",
+}
+
+
 class AuditParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -115,6 +132,7 @@ class AuditParser(HTMLParser):
         self.local_refs = []
         self.external_asset_refs = []
         self.external_anchors = []
+        self.external_link = None
         self.theme_button = None
         self.in_theme_button = False
         self.theme_button_text = ""
@@ -162,7 +180,8 @@ class AuditParser(HTMLParser):
             if "skip-link" in cls.split():
                 self.skip_href = href
             if href.startswith(("http://", "https://", "//")):
-                self.external_anchors.append((href, ad.get("rel", "")))
+                self.external_link = (href, ad.get("rel", ""))
+                self.link_name = ""
             elif href and not href.startswith("#"):
                 self.local_refs.append(href)
 
@@ -181,12 +200,17 @@ class AuditParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        elif tag == "a" and self.external_link:
+            self.external_anchors.append((*self.external_link, self.link_name))
+            self.external_link = None
         elif tag == "button" and self.in_theme_button:
             self.in_theme_button = False
         elif tag == "svg" and self.svg_stack:
             self.svg_stack.pop()
 
     def handle_data(self, data):
+        if self.external_link and not self.link_name:
+            self.link_name = data.strip()
         if self.in_title:
             self.title_text += data
         if self.in_theme_button and not self.svg_stack:
@@ -275,12 +299,21 @@ for page in ("index.html", "404.html"):
         if not os.path.exists(target_path):
             errors.append(f"{page}: broken relative reference {ref!r}")
 
-    for href, rel in p.external_anchors:
+    expected = {"GitHub": "https://github.com/Unka-Malloc"}
+    if page == "index.html":
+        names = [name for _, _, name in p.external_anchors if name in work_links]
+        if names != list(work_links):
+            errors.append(f"{page}: unexpected work groups or project order: {names}")
+        expected.update(work_links)
+        expected["All repositories"] = "https://github.com/Unka-Malloc?tab=repositories"
+    for href, rel, name in p.external_anchors:
         rel_tokens = set(rel.split())
         if not {"noopener", "noreferrer"}.issubset(rel_tokens):
             errors.append(f"{page}: external link {href!r} missing rel='noopener noreferrer'")
-        if not href.startswith("https://github.com/"):
-            errors.append(f"{page}: external link {href!r} points outside https://github.com/")
+        if href != expected.pop(name, None):
+            errors.append(f"{page}: unexpected external link {name!r} to {href!r}")
+    for name in expected:
+        errors.append(f"{page}: missing external link for {name!r}")
 
 # Check CSS & JS for external URLs or hardcoded .github.io hostnames
 for asset in ("index.html", "404.html", "site.css", "site.js", "landscape.js"):
