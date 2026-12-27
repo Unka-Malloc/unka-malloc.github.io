@@ -100,7 +100,7 @@ except Exception as exc:
 
 work_links = {
     "Language & tools": "https://github.com/SymPolicy",
-    "Styio": "https://github.com/SymPolicy/Styio",
+    "Styio": "https://styio.io/",
     "Vityo": "https://github.com/SymPolicy/Vityo",
     "Pafio": "https://github.com/SymPolicy/Pafio",
     "Messaging": "https://lico.land/",
