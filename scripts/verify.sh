@@ -115,6 +115,8 @@ class AuditParser(HTMLParser):
         self.external_asset_refs = []
         self.external_anchors = []
         self.theme_button = None
+        self.in_theme_button = False
+        self.theme_button_text = ""
         self.skip_href = None
         self.svg_stack = []
         self.unlabelled_svgs = 0
@@ -173,16 +175,21 @@ class AuditParser(HTMLParser):
 
         if tag == "button" and ad.get("id") == "theme-toggle":
             self.theme_button = ad
+            self.in_theme_button = True
 
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        elif tag == "button" and self.in_theme_button:
+            self.in_theme_button = False
         elif tag == "svg" and self.svg_stack:
             self.svg_stack.pop()
 
     def handle_data(self, data):
         if self.in_title:
             self.title_text += data
+        if self.in_theme_button and not self.svg_stack:
+            self.theme_button_text += data
 
 
 for page in ("index.html", "404.html"):
@@ -232,8 +239,14 @@ for page in ("index.html", "404.html"):
     else:
         if p.theme_button.get("type") != "button":
             errors.append(f"{page}: #theme-toggle must set type='button'")
-        if not p.theme_button.get("aria-label", "").strip():
+        aria_lbl = p.theme_button.get("aria-label", "").strip()
+        vis_lbl = " ".join(p.theme_button_text.split())
+        if not aria_lbl:
             errors.append(f"{page}: #theme-toggle missing aria-label")
+        elif vis_lbl and vis_lbl.lower() not in aria_lbl.lower():
+            errors.append(
+                f"{page}: #theme-toggle aria-label {aria_lbl!r} must include visible label {vis_lbl!r} (WCAG 2.5.3)"
+            )
         if p.theme_button.get("aria-pressed") not in ("true", "false"):
             errors.append(f"{page}: #theme-toggle must initialize aria-pressed to 'true' or 'false'")
 

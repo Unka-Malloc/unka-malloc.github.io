@@ -41,6 +41,10 @@
     root.setAttribute("data-theme", theme);
     if (toggle) {
       toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+      toggle.setAttribute(
+        "aria-label",
+        isDark ? "Dark theme — switch to light" : "Light theme — switch to dark"
+      );
       toggle.setAttribute("title", isDark ? "Switch to light theme" : "Switch to dark theme");
     }
     if (label) {
