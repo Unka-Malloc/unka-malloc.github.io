@@ -33,6 +33,8 @@ Native `details` navigation and the CSS `:target` selector let readers reach `#w
 
 Selected work links to public project and organization websites. When a site is unavailable, the entry links directly to its public GitHub repository or organization. These destinations are set in the HTML and checked by name in `scripts/verify.sh`. The browser makes no availability checks. No private repositories, unpublished directories, personal contact addresses, or hardcoded repository counts are stored in markup or documentation.
 
+For EvenFold, the public source is the [Valorius AI product page](https://valorius.ai/evenfold/). Its **Visit EvenFold** link opens [EvenFold · Your Personal News](https://evenfold.day/) without signing in. The landing page declares that same address as its canonical URL. Check both pages when updating this entry.
+
 ### Domain-Agnostic Asset Contract
 
 All local links and asset references inside `index.html`, `404.html`, `site.css`, `site.js`, and `landscape.js` use relative paths (`./site.css`, `./site.js`, `./favicon.svg`, `./`) and omit hardcoded hostnames. As a User Pages site, the base path remains `/` both before and after binding a custom domain, so cutting over to a custom domain requires zero HTML, CSS, or JavaScript edits.
